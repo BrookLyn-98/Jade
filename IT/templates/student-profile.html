@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Profile</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+        <link rel="stylesheet" href="/static/content/style.css">
+        <style>
+            .navbar {
+                background-color: #fff;
+                padding: 1rem 2rem;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                position: fixed;
+                width: 100%;
+                top: 0;
+                z-index: 1000;
+            }
+    
+            .navbar-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+    
+            .logo {
+                font-size: 1.5rem;
+                font-weight: bold;
+                color: #333;
+            }
+    
+            .nav-links {
+                display: flex;
+                gap: 2rem;
+            }
+    
+            .nav-links a {
+                color: #333;
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+    
+            .nav-links a:hover {
+                color: #007bff;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="logo">Attendance Tracker</div>
+                <div class="nav-links">
+                    <a href="/studentdashboard"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="/studentdashboard_history"><i class="fas fa-calendar"></i> Attendance History</a>
+                    <a href="/studentdashboard_profile"><i class="fas fa-user"></i> Profile</a>
+                    <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </nav>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <ul style="list-style-type: none; padding: 0; margin: 20px 0;">
+            {% for category, message in messages %}
+            <li class="alert alert-{{ category }}" style="background-color: #f8d7da; color: #721c24; padding: 10px; margin-bottom: 10px; border: 1px solid #f5c6cb; border-radius: 5px;">
+                {{ message }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+
+
+        <div style="margin-top: 100px; padding: 20px; display: flex; justify-content: center; align-items: center; height: 80vh;">
+            <div style="width: 90%; background-color: #fff; padding: 50px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); font-size: 20px;">
+                <h2 style="text-align: center; margin-bottom: 20px;">User Profile</h2>
+                <form action="/studentdashboard_profile" method="POST">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 10px; font-weight: bold;">Full Name:</td>
+                            <td style="padding: 10px;">
+                                <input type="text" name="full_name" value="{{ full_name }}" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; font-weight: bold;">Email:</td>
+                            <td style="padding: 10px;">
+                                <input type="email" name="email" value="{{ email }}" style="width: 100%; padding: 15px 20px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px;" readonly>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; font-weight: bold;">Password:</td>
+                            <td style="padding: 10px;">
+                                <input type="password" name="password" value="{{ password }}" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button type="submit"  style="padding: 10px 20px; background-color: #007bff; color: #fff; border: none; border-radius: 5px; cursor: pointer;">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>

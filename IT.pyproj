@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>9cb4d6cb-6d53-4ed2-a73d-a244ff09d4af</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <ProjectTypeGuids>{789894c7-04a9-4a11-a6b5-3f4435165112};{1b580a1a-fdb3-4b32-83e1-6407eb2722e6};{349c5851-65df-11da-9384-00065b846f21};{888888a0-9f3d-457c-b088-3a5042f75d52}</ProjectTypeGuids>
+    <StartupFile>runserver.py</StartupFile>
+    <SearchPath>
+    </SearchPath>
+    <WorkingDirectory>.</WorkingDirectory>
+    <LaunchProvider>Web launcher</LaunchProvider>
+    <WebBrowserUrl>http://localhost</WebBrowserUrl>
+    <OutputPath>.</OutputPath>
+    <SuppressCollectPythonCloudServiceFiles>true</SuppressCollectPythonCloudServiceFiles>
+    <Name>IT</Name>
+    <RootNamespace>IT</RootNamespace>
+    <InterpreterId>MSBuild|env|$(MSBuildProjectFullPath)</InterpreterId>
+    <SuppressPackageInstallationPrompt>True</SuppressPackageInstallationPrompt>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="IT\backend_files\Live_act.py" />
+    <Compile Include="IT\backend_files\__init__.py" />
+    <Compile Include="IT\Database\db.py" />
+    <Compile Include="IT\Database\logic.py" />
+    <Compile Include="IT\Database\model.py" />
+    <Compile Include="IT\Database\__init__.py" />
+    <Compile Include="runserver.py" />
+    <Compile Include="IT\__init__.py" />
+    <Compile Include="IT\views.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="IT\" />
+    <Folder Include="IT\backend_files\" />
+    <Folder Include="IT\backend_files\__pycache__\" />
+    <Folder Include="IT\Current_activities\" />
+    <Folder Include="IT\Database\" />
+    <Folder Include="IT\static\" />
+    <Folder Include="IT\static\content\" />
+    <Folder Include="IT\static\scripts\" />
+    <Folder Include="IT\templates\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IT\backend_files\__pycache__\Data_ana.cpython-313.pyc" />
+    <Content Include="IT\backend_files\__pycache__\Live_act.cpython-313.pyc" />
+    <Content Include="IT\backend_files\__pycache__\__init__.cpython-313.pyc" />
+    <Content Include="IT\Current_activities\Datetime.txt" />
+    <Content Include="IT\templates\home.html" />
+    <Content Include="IT\templates\schedule.html" />
+    <Content Include="IT\templates\teacher-schedule.html" />
+    <Content Include="requirements.txt" />
+    <Content Include="IT\static\content\home-style.css" />
+    <Content Include="IT\static\content\homepage.css" />
+    <Content Include="IT\static\content\login.css" />
+    <Content Include="IT\static\content\style.css" />
+    <Content Include="IT\static\scripts\back_student-home.js" />
+    <Content Include="IT\templates\attendance-history.html" />
+    <Content Include="IT\templates\history_teacher.html" />
+    <Content Include="IT\templates\login.html" />
+    <Content Include="IT\templates\student-home.html" />
+    <Content Include="IT\templates\student-profile.html" />
+    <Content Include="IT\templates\teacher-home.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Interpreter Include="env\">
+      <Id>env</Id>
+      <Version>3.13</Version>
+      <Description>env (Python 3.13)</Description>
+      <InterpreterPath>Scripts\python.exe</InterpreterPath>
+      <WindowsInterpreterPath>Scripts\pythonw.exe</WindowsInterpreterPath>
+      <PathEnvironmentVariable>PYTHONPATH</PathEnvironmentVariable>
+      <Architecture>X64</Architecture>
+    </Interpreter>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.Web.targets" />
+  <!-- Specify pre- and post-build commands in the BeforeBuild and 
+       AfterBuild targets below. -->
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <AutoAssignPort>True</AutoAssignPort>
+          <UseCustomServer>True</UseCustomServer>
+          <CustomServerUrl>http://localhost</CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}" User="">
+        <WebProjectProperties>
+          <StartPageUrl>
+          </StartPageUrl>
+          <StartAction>CurrentPage</StartAction>
+          <AspNetDebugging>True</AspNetDebugging>
+          <SilverlightDebugging>False</SilverlightDebugging>
+          <NativeDebugging>False</NativeDebugging>
+          <SQLDebugging>False</SQLDebugging>
+          <ExternalProgram>
+          </ExternalProgram>
+          <StartExternalURL>
+          </StartExternalURL>
+          <StartCmdLineArguments>
+          </StartCmdLineArguments>
+          <StartWorkingDirectory>
+          </StartWorkingDirectory>
+          <EnableENC>False</EnableENC>
+          <AlwaysStartWebServerOnDebug>False</AlwaysStartWebServerOnDebug>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

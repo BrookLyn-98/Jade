@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/static/content/style.css">
+    <title>Student Schedule</title>
+    <style>
+        .navbar {
+            background-color: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+            .nav-links a {
+                color: #333;
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+                .nav-links a:hover {
+                    color: #007bff;
+                }
+
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .schedule-section h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem auto;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+            .schedule-table th,
+            .schedule-table td {
+                border: 1px solid #ddd;
+                padding: 0.75rem;
+            }
+
+            .schedule-table th {
+                background-color: #f4f4f4;
+                font-weight: bold;
+            }
+
+            .schedule-table td {
+                background-color: #fff;
+            }
+
+            .schedule-table .time-slot {
+                font-weight: bold;
+                color: #333;
+            }
+
+            .schedule-table .class-details {
+                color: #555;
+            }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">Attendance Tracker</div>
+            <div class="nav-links">
+                <a href="/logout"><i class="fas fa-sign-out-alt"></i>Return to homepage</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <section class="schedule-section">
+            <h1>Your Weekly Schedule</h1>
+            <!-- student-schedule.html -->
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        {% for day in days %}
+                        <th>{{ day }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in schedule %}
+                    <tr>
+                        <td class="time-slot">{{ row['time'] }}</td>
+                        {% for day in days %}
+                        <td class="class-details">{{ row[day] }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+
+</html>

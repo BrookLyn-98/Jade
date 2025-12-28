@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance History</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/static/content/style.css">
+    <style>
+        .navbar {
+            background-color: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+    .main-content {
+        margin: 2rem auto; /* Căn giữa bảng theo chiều ngang */
+        max-width: 800px; /* Đặt chiều rộng tối đa cho bảng */
+        text-align: center; /* Căn giữa tiêu đề */
+    }
+
+        .attendance-table-custom {
+            width: 100%; /* Bảng chiếm toàn bộ chiều rộng có sẵn */
+            max-width: 100%; /* Đảm bảo bảng không bị giới hạn */
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .attendance-table-custom th, .attendance-table-custom td {
+            padding: 12px; /* Tăng khoảng cách giữa các cell để dễ đọc */
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .attendance-table-custom th {
+            background-color: #f4f4f4;
+            font-weight: bold;
+        }
+
+        .attendance-table-custom tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .attendance-table-custom tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Điều chỉnh chiều rộng của các cột cụ thể */
+        .attendance-table-custom th:nth-child(1), .attendance-table-custom td:nth-child(1) {
+            width: 25%; /* Cột Date rộng hơn */
+        }
+
+        .attendance-table-custom th:nth-child(2), .attendance-table-custom td:nth-child(2) {
+            width: 35%; /* Cột Name rộng hơn */
+        }
+
+        .attendance-table-custom th:nth-child(3), .attendance-table-custom td:nth-child(3) {
+            width: 20%; /* Cột Status 1 vừa phải */
+        }
+
+        .attendance-table-custom th:nth-child(4), .attendance-table-custom td:nth-child(4) {
+            width: 20%; /* Cột Status 2 vừa phải */
+        }
+
+        .present {
+            color: green;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">Attendance Tracker</div>
+            <div class="nav-links">
+                <a href="/studentdashboard"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="/studentdashboard_history"><i class="fas fa-calendar"></i> Attendance History</a>
+                <a href="/studentdashboard_profile"><i class="fas fa-user"></i> Profile</a>
+                <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <h1>Attendance History</h1>
+        <table class="attendance-table-custom">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Name</th>
+                    <th>Morning class status</th>
+                    <th>Afternoon class status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in log %}
+                <tr>
+                    <td>{{ record.date}}</td>
+                    <td>{{ record.time }}</td>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.status1 }}</td>
+                    <td>{{ record.status2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

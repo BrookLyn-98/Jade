@@ -1,0 +1,8 @@
+Flask>=2.2.3
+flask
+sqlalchemy
+geopy
+numpy
+pandas
+requests
+io

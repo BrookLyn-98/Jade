@@ -1,0 +1,361 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/static/content/style.css">
+    <title>Student List</title>
+    <style>
+        /* Navbar styles */
+        .navbar {
+            background-color: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+            .nav-links a {
+                color: #333;
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+                .nav-links a:hover {
+                    color: #007bff;
+                }
+
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem;
+            width: 80%;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+                color: #333;
+                margin-bottom: 0.5rem;
+            }
+
+            .welcome-section p {
+                font-size: 1.1rem;
+                color: #666;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+        .class-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .class-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+            .class-header h2 {
+                color: #333;
+                margin: 0;
+            }
+
+        .date-display {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .class-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .class-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+            .class-card:hover {
+                transform: translateX(5px);
+            }
+
+        .class-info {
+            flex: 1;
+        }
+
+        .class-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .class-time {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .attendance-stats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background-color: #0056b3;
+            }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+            .btn-secondary:hover {
+                background-color: #545b62;
+            }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+            .action-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .action-card a {
+                text-decoration: none; /* Loại bỏ gạch chân */
+                color: inherit; /* Giữ nguyên màu chữ từ phần tử cha */
+                display: block; /* Đảm bảo toàn bộ thẻ `<a>` bao quanh nội dung */
+            }
+
+            .action-card i {
+                font-size: 2rem;
+                color: #007bff;
+                margin-bottom: 1rem;
+            }
+
+            .action-card h3 {
+                margin-bottom: 0.5rem;
+                color: #333;
+            }
+
+            .action-card p {
+                color: #666;
+                font-size: 0.9rem;
+            }
+
+        /* Table styles */
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        td {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Error message */
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">Attendance Management</div>
+            <div class="nav-links">
+                <a href="/teacherdashboard"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="/teacherdashboard_history"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="/teacherdashboard_schedule"><i class="fas fa-clock"></i> Schedule</a>
+                <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <h2>Attendance Management</h2>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if data %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Morning Class Status</th>
+                <th>Evening Class Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for email, student in data.items() %}
+            <tr>
+                <td>{{ student['name'] }}</td>
+                <td>{{ student['role'] }}</td>
+                <td>
+                    <form method="POST" action="/update_status" style="display: inline;">
+                        <input type="hidden" name="email" value="{{ email }}">
+                        <select name="status1">
+                            <option value="present" {% if student['status1'] == 'present' %}selected{% endif %}>Present</option>
+                            <option value="presented" {% if student['status1'] == 'presented' %}selected{% endif %}>Presented</option>
+                            <option value="absent" {% if student['status1'] == 'absent' %}selected{% endif %}>Absent</option>
+                            <option value="upcoming" {% if student['status1'] == 'upcoming' %}selected{% endif %}>Upcoming</option>
+                            <option value="free" {% if student['status1'] == 'free' %}selected{% endif %}>Free</option>
+                        </select>
+                </td>
+                <td>
+                    <select name="status2">
+                        <option value="present" {% if student['status2'] == 'present' %}selected{% endif %}>Present</option>
+                        <option value="presented" {% if student['status2'] == 'presented' %}selected{% endif %}>Presented</option>
+                        <option value="absent" {% if student['status2'] == 'absent' %}selected{% endif %}>Absent</option>
+                        <option value="upcoming" {% if student['status2'] == 'upcoming' %}selected{% endif %}>Upcoming</option>
+                        <option value="free" {% if student['status2'] == 'free' %}selected{% endif %}>Free</option>
+                    </select>
+                </td>
+                <td>
+                    <button type="submit" class="btn btn-primary">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div style="text-align: right; margin-bottom: 1rem;">
+        <a href="/export_history" class="btn btn-primary">
+            <i class="fas fa-download"></i> Export History
+        </a>
+    </div>
+    {% endif %}
+</body>
+
+</html>

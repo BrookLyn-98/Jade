@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/static/content/home-style.css">
+    <style>
+        .navbar {
+            background-color: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .main-content {
+        margin-top: 80px;
+        padding: 2rem;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .center {
+        text-align: center;
+    }
+    .schedule-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 2rem auto;
+        font-size: 1.1rem;
+        text-align: center;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .schedule-table th, .schedule-table td {
+        border: 1px solid #e0e0e0;
+        padding: 1rem;
+    }
+    .schedule-table th {
+        background-color: #f4f4f4;
+        font-weight: bold;
+        color: #222;
+    }
+    .schedule-table td {
+        background-color: #fff;
+    }
+    .schedule-table input[type="text"] {
+        width: 95%;
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 1rem;
+        background: #f8f9fa;
+    }
+    .btn {
+        margin-top: 1rem;
+        padding: 0.6rem 2rem;
+        background: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .btn:hover {
+        background: #0056b3;
+    }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">Teacher Schedule</div>
+            <div class="nav-links">
+                <a href="/teacherdashboard"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="/teacherdashboard_history"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="/teacherdashboard_schedule"><i class="fas fa-clock"></i> Schedule</a>
+                <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="main-content">
+        <h1 class="center">Edit Weekly Schedule</h1>
+        <form method="post">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        {% for day in days %}
+                        <th>{{ day }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in schedule %}
+                    {% set row_idx = loop.index0 %}
+                    <tr>
+                        <td><b>{{ row['time'] }}</b></td>
+                        {% for day in days %}
+                        <td>
+                            <input type="text" name="{{ row_idx }}_{{ day }}" value="{{ row[day] }}">
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="center">
+                <button type="submit" class="btn">Save Schedule</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
